@@ -11,7 +11,7 @@ On the flat torus $\mathbb{T}^2 = (\mathbb{R}/2\pi\mathbb{Z})^2$, let $K_t = e^{
 Let $R$ be the law of Brownian motion on $\mathbb{T}^2$ with generator $\frac{\sigma^2}{2}\Delta$, started from the uniform distribution. Given probability densities $\rho_0$ and $\rho_1$ on $\mathbb{T}^2$, the **dynamic Schrödinger problem** is
 
 $$
-\min_{P:\,P_0=\rho_0,\;P_1=\rho_1} H(P\mid\mid R).
+\min_{P:\P_0=\rho_0,\P_1=\rho_1} H(P\mid\mid R).
 $$
 
 Here $P_t$ denotes the marginal density of $P$ at time $t$, $H$ is the relative entropy, and the minimum is over probability measures on $C([0,1],\mathbb{T}^2)$. The minimizing law is called the Schrödinger bridge. As $\sigma\to0$, this converges weakly to the dynamical optimal transport plan, which is the solution of the **dynamic optimal transport problem** with quadratic cost. 
@@ -29,7 +29,7 @@ $$
 These functions determine the optimal coupling of $\rho_0$ and $\rho_1$ (which is not explicitly constructed in the code):
 
 $$
-\pi^*(dx\,dy) = f(x)\,p_1(x,y)\,g(y)\,dx\,dy.
+\pi^*(dx\,dy) = f(x)p_1(x,y)g(y)dxdy.
 $$
 
 We solve the heat equation forward from $f$ at time zero and backward from $g$ at time one using the fast Fourier transform (FFT). The marginal density at time $t$ is then
@@ -38,7 +38,7 @@ $$
 \rho_t = (K_t f)(K_{1-t}g).
 $$
 
-For each of the three trajectories, we sample the endpoints from $\pi^*$ and then sample a Brownian bridge between them. Given the endpoints, the winding number in each coordinate follows a discrete Gaussian distribution. We sample it by rejection sampling, using a rounded Gaussian proposal.
+For each of the three trajectories, we sample the endpoints from $\pi^*$ and then sample a Brownian bridge between them. Given the endpoints, the winding number in each coordinate follows a discrete Gaussian distribution. We sample it by rejection sampling with a rounded Gaussian proposal.
 
 ## Run the simulation
 
