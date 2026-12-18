@@ -11,7 +11,7 @@ On the flat torus $\mathbb{T}^2 = (\mathbb{R}/2\pi\mathbb{Z})^2$, let $K_t = e^{
 Let $R$ be the law of Brownian motion on $\mathbb{T}^2$ with generator $\frac{\sigma^2}{2}\Delta$, started from the uniform distribution. Given probability densities $\rho_0$ and $\rho_1$ on $\mathbb{T}^2$, the **dynamic Schrödinger problem** is
 
 $$
-\min_{P:\P_0=\rho_0,\P_1=\rho_1} H(P\mid\mid R).
+\min_{P:P_0=\rho_0,P_1=\rho_1} H(P\mid\mid R).
 $$
 
 Here $P_t$ denotes the marginal density of $P$ at time $t$, $H$ is the relative entropy, and the minimum is over probability measures on $C([0,1],\mathbb{T}^2)$. The minimizing law is called the Schrödinger bridge. As $\sigma\to0$, this converges weakly to the dynamical optimal transport plan, which is the solution of the **dynamic optimal transport problem** with quadratic cost. 
@@ -49,4 +49,4 @@ julia --project=. -e 'using Pkg; Pkg.add(["FFTW", "Plots", "Distributions", "Ell
 julia --project=. RegularizedOT.jl
 ```
 
-The script overwrites `rho_animation.gif` in the current directory. The three paths are freshly sampled on each run.
+The script overwrites `rho_animation.gif` in the current directory. The three paths are resampled on each run.
